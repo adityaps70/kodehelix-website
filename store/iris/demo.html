@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris · aperture photo carousel · Kodehelix UI</title>
+<link rel="stylesheet" href="iris.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#c9cdd8;overflow-x:hidden;
+    font:16px/1.5 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:radial-gradient(56vmax 40vmax at 50% 12%,rgba(59,91,255,.22),transparent 62%),
+      radial-gradient(40vmax 30vmax at 88% 96%,rgba(34,195,238,.10),transparent 60%)}
+  .wrap{width:100%;max-width:672px;min-width:0;padding:clamp(18px,4vh,48px) 16px 26px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+  .hint{margin:0;font-size:13.5px;color:#8f95a6;text-align:center;max-width:52ch}
+  .hint b{color:#c9cdd8;font-weight:600}
+  .capture .hint{display:none}
+  /* demo photographs are drawn with CSS + inline SVG so the demo has no image files */
+  .sc{position:absolute;inset:0}
+  .sc svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div id="gallery" data-iris data-iris-manual></div>
+    <p class="hint">Press <b>next</b>, pick a frame in the film strip, swipe or use the arrow keys. The aperture closes on the old photo and opens on the new one.</p>
+  </main>
+  <script src="iris.js"></script>
+  <script>
+    if (/[?&]capture=1/.test(location.search)) document.documentElement.classList.add('capture');
+
+    // ----- tiny scene painter for the demo photos (replace with your own <img> slides) -----
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function ridge(y, amp, step, rough, close) {
+      var d = 'M0 ' + y, x = 0, v = y;
+      while (x <= 320) { v = y + (rnd() - .5) * amp + Math.sin(x / rough) * amp * .6; d += 'L' + x + ' ' + v.toFixed(1); x += step; }
+      return d + 'L320 ' + (close || 200) + 'L0 ' + (close || 200) + 'Z';
+    }
+    function stars(n, maxY, o) { var s = ''; for (var i = 0; i < n; i++) s += '<circle cx="' + (rnd() * 320).toFixed(1) + '" cy="' + (rnd() * maxY).toFixed(1) + '" r="' + (rnd() * .7 + .25).toFixed(2) + '" fill="#fff" opacity="' + (rnd() * o + .2).toFixed(2) + '"/>'; return s; }
+    function sc(bg, body) { return '<div class="sc" style="background:' + bg + '"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + body + '</svg></div>'; }
+
+    var scenes = [];
+    // 1 glacier lagoon at dawn
+    scenes.push(sc('linear-gradient(180deg,#1d2b63 0%,#7b5fa8 34%,#f0a7b4 52%,#ffd6a6 58%,#2b4766 58.2%,#122438 100%)',
+      '<circle cx="226" cy="113" r="38" fill="#ffd9b0" opacity=".18"/><circle cx="226" cy="113" r="12" fill="#fff1d8"/>' +
+      '<path d="' + ridge(104, 10, 8, 18, 117) + '" fill="#4b4f86" opacity=".75"/>' +
+      '<path d="M18 117 40 96 58 100 74 88 96 117Z" fill="#e8f0ff"/><path d="M58 100 74 88 96 117 66 117Z" fill="#a8bce6"/>' +
+      '<path d="M150 117 162 104 176 108 186 117Z" fill="#dfe9ff"/><path d="M176 108 186 117 170 117Z" fill="#9db2de"/>' +
+      '<path d="M250 117 262 109 270 112 280 117Z" fill="#e3ecff"/>' +
+      '<path d="M18 117 40 136 58 133 74 144 96 117Z" fill="#c4d4f4" opacity=".28"/><path d="M150 117 162 128 176 125 186 117Z" fill="#c4d4f4" opacity=".25"/>' +
+      '<path d="M214 122h24M206 128h40M218 134h18M200 142h50" stroke="#ffd9b0" stroke-width="1.2" opacity=".55" stroke-linecap="round"/>'));
+    // 2 dune sea at golden hour
+    scenes.push(sc('linear-gradient(180deg,#2d1846 0%,#93325f 30%,#f0704f 55%,#ffb867 72%,#ffd38a 100%)',
+      '<circle cx="110" cy="112" r="46" fill="#ffe0a0" opacity=".2"/><circle cx="110" cy="112" r="20" fill="#fff0c2"/>' +
+      '<path d="M0 132C60 104 110 112 160 128S260 110 320 120V200H0Z" fill="#d87a3d"/>' +
+      '<path d="M0 132C60 104 110 112 160 128" fill="none" stroke="#ffcf8f" stroke-width="1.4" opacity=".8"/>' +
+      '<path d="M0 158C70 132 150 142 210 156S290 140 320 146V200H0Z" fill="#b2552c"/>' +
+      '<path d="M210 156C250 146 290 140 320 146" fill="none" stroke="#f3a467" stroke-width="1.2" opacity=".7"/>' +
+      '<path d="M0 186C80 164 170 170 320 178V200H0Z" fill="#6e2d1c"/>'));
+    // 3 aurora over a ridge
+    scenes.push(sc('linear-gradient(180deg,#040a18 0%,#08203a 55%,#0f3a4a 100%)',
+      stars(80, 120, .7) +
+      '<path d="M-10 70C60 30 120 90 190 50S290 40 330 70" fill="none" stroke="#3df5b0" stroke-width="22" opacity=".16"/>' +
+      '<path d="M-10 74C60 38 120 92 190 56S290 46 330 74" fill="none" stroke="#3df5b0" stroke-width="7" opacity=".35"/>' +
+      '<path d="M20 96C80 70 150 108 220 80S300 84 330 96" fill="none" stroke="#22c3ee" stroke-width="16" opacity=".14"/>' +
+      '<path d="M40 60C90 44 130 70 180 40" fill="none" stroke="#a78bff" stroke-width="10" opacity=".12"/>' +
+      '<path d="' + ridge(138, 16, 10, 22) + '" fill="#0b1c2b"/>' +
+      (function () { var p = ''; for (var x = -4; x < 330; x += 9 + rnd() * 6) { var hh = 16 + rnd() * 20, y = 170 + rnd() * 6; p += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l' + (hh * .22).toFixed(1) + ' -' + hh.toFixed(1) + 'l' + (hh * .22).toFixed(1) + ' ' + hh.toFixed(1) + 'z" fill="#03080d"/>'; } return p; })() +
+      '<rect y="172" width="320" height="28" fill="#03080d"/>'));
+    // 4 harbour lights at blue hour
+    scenes.push(sc('linear-gradient(180deg,#0e1338 0%,#2c2a6b 40%,#b45f8f 62%,#f08a7e 66%,#141a3c 66.2%,#090c1f 100%)',
+      '<circle cx="262" cy="44" r="9" fill="#fff4dc"/><circle cx="262" cy="44" r="22" fill="#fff4dc" opacity=".12"/>' + stars(30, 70, .5) +
+      (function () { var p = '', x = 0; while (x < 320) { var w = 12 + rnd() * 18, hh = 20 + rnd() * 52, top = 132 - hh; p += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="#0b0f26"/>';
+        for (var wy = top + 4; wy < 128; wy += 6) for (var wx = x + 3; wx < x + w - 3; wx += 5) if (rnd() > .55) p += '<rect x="' + wx.toFixed(1) + '" y="' + wy.toFixed(1) + '" width="2" height="2.4" fill="#ffd27a" opacity="' + (.5 + rnd() * .5).toFixed(2) + '"/>';
+        x += w + 1; } return p; })() +
+      (function () { var p = ''; for (var i = 0; i < 22; i++) { var x = rnd() * 320, y = 138 + rnd() * 56, w = 6 + rnd() * 20; p += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + w.toFixed(1) + '" stroke="' + (rnd() > .5 ? '#ffd27a' : '#f08a7e') + '" stroke-width="1.2" opacity="' + (.25 + rnd() * .45).toFixed(2) + '" stroke-linecap="round"/>'; } return p; })()));
+    // 5 tea hills in morning mist
+    scenes.push(sc('linear-gradient(180deg,#bfe2f0 0%,#eaf3e6 48%,#f6efd6 100%)',
+      '<circle cx="70" cy="46" r="26" fill="#fffbe8" opacity=".75"/>' +
+      '<path d="' + ridge(92, 14, 10, 30) + '" fill="#9cc7a4" opacity=".8"/><rect y="94" width="320" height="22" fill="#fff" opacity=".12"/><rect y="98" width="320" height="14" fill="#fff" opacity=".14"/><rect y="101" width="320" height="8" fill="#fff" opacity=".14"/>' +
+      '<path d="' + ridge(118, 16, 10, 26) + '" fill="#5f9e68"/><rect y="121" width="320" height="18" fill="#fff" opacity=".1"/><rect y="125" width="320" height="10" fill="#fff" opacity=".12"/><rect y="127" width="320" height="6" fill="#fff" opacity=".12"/>' +
+      '<path d="' + ridge(146, 14, 10, 20) + '" fill="#3a7a48"/>' +
+      '<path d="M0 160C60 150 120 168 180 158S280 150 320 160M0 172C60 162 120 180 180 170S280 162 320 172M0 184C60 174 120 192 180 182S280 174 320 184" fill="none" stroke="#7fc08a" stroke-width="2.2" opacity=".55"/>' +
+      '<path d="' + ridge(176, 10, 10, 16) + '" fill="#225a32" opacity=".9"/>'));
+    // 6 salt flats mirror at dusk
+    scenes.push(sc('linear-gradient(180deg,#36468f 0%,#8c86cf 30%,#f2bfd0 50%,#f2bfd0 50.4%,#8c86cf 70%,#36468f 100%)',
+      '<circle cx="200" cy="52" r="7" fill="#fff6ea"/><circle cx="200" cy="148" r="7" fill="#fff6ea" opacity=".7"/>' +
+      '<path d="M30 44c10-8 30-8 40 0h30c-6 6-60 6-70 0z" fill="#fff" opacity=".35"/><path d="M30 156c10 8 30 8 40 0h30c-6-6-60-6-70 0z" fill="#fff" opacity=".22"/>' +
+      '<path d="M220 34c12-7 34-7 44 0h22c-8 6-58 6-66 0z" fill="#fff" opacity=".3"/><path d="M220 166c12 7 34 7 44 0h22c-8-6-58-6-66 0z" fill="#fff" opacity=".2"/>' +
+      '<path d="M0 100h320" stroke="#fff" stroke-width=".8" opacity=".6"/>' +
+      '<path d="M140 100v-9m0 0-2 9m2-9 2 9m-2-12a1.6 1.6 0 1 0 0-.1" stroke="#2a2550" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M140 100v9m0 0-2-9m2 9 2-9m-2 12a1.6 1.6 0 1 1 0 .1" stroke="#2a2550" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".45"/>'));
+
+    var gallery = Iris.mount(document.getElementById('gallery'), {
+      title: 'Field notes',
+      subtitle: 'Six frames from the road',
+      slides: [
+        { html: scenes[0], title: 'Glacier lagoon', caption: 'Iceland · 4:12 am', meta: '1/250 s · ISO 100 · 35 mm', fstop: 8 },
+        { html: scenes[1], title: 'Dune sea', caption: 'Thar Desert · golden hour', meta: '1/500 s · ISO 100 · 50 mm', fstop: 5.6 },
+        { html: scenes[2], title: 'Aurora ridge', caption: 'Tromsø · 11:40 pm', meta: '8 s · ISO 3200 · 14 mm', fstop: 2 },
+        { html: scenes[3], title: 'Harbour lights', caption: 'Mumbai · blue hour', meta: '1/30 s · ISO 800 · 24 mm', fstop: 2.8 },
+        { html: scenes[4], title: 'Tea hills', caption: 'Munnar · morning mist', meta: '1/320 s · ISO 200 · 85 mm', fstop: 4 },
+        { html: scenes[5], title: 'Salt flats', caption: 'Rann of Kutch · dusk', meta: '1/125 s · ISO 400 · 28 mm', fstop: 11 }
+      ],
+      onChange: function (i, s) { console.log('now showing', s.title); }
+    });
+
+    // Auto-play for store previews: advance a frame every 3.2 s. Stops on real input.
+    var demoT = 0, demoI = 0;
+    function stopDemo(e) {
+      if (!e.isTrusted || (!demoI && !demoT)) return;
+      clearInterval(demoI); clearTimeout(demoT); demoT = demoI = 0;
+    }
+    addEventListener('pointerdown', stopDemo, true); addEventListener('keydown', stopDemo, true);
+    window.khDemo = function () {
+      if (demoI || demoT) return;
+      demoT = setTimeout(function () {
+        gallery.next();
+        demoI = setInterval(function () { gallery.next(); }, 3200);
+      }, 700);
+    };
+  </script>
+</body>
+</html>
