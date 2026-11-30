@@ -1,5 +1,23 @@
 [
   {
+    "slug": "iris",
+    "name": "Iris",
+    "tagline": "A photo carousel with a real camera aperture in it. Every slide change closes seven metal blades over the photo, a glint fires as they meet, then the iris opens on the next shot with a focus pull while the f-number, frame counter and film strip follow along.",
+    "type": "component",
+    "size": "33 KB",
+    "deps": "0 deps",
+    "price": 5,
+    "was": 8,
+    "added": "2026-11-30",
+    "isNew": true,
+    "demo": "/store/iris/",
+    "cover": "/store/iris/cover.jpg",
+    "video": "/store/iris/preview.mp4",
+    "buy": "https://adityapulse2.gumroad.com/l/iris",
+    "gumroad": true,
+    "demoHeight": 560
+  },
+  {
     "slug": "summit",
     "name": "Summit",
     "tagline": "A complete course analytics dashboard for online academies, bootcamps, coaches and LMS SaaS. Switch course and every learner becomes a climber on a hand-drawn mountain: they hike the switchback trail from base camp, each module is a camp that lights up as they pass, stalled learners stop with a dashed amber ring, and graduates reach the summit in a gold burst as the flag goes up.",
@@ -9,7 +27,7 @@
     "price": 39,
     "was": 65,
     "added": "2026-11-29",
-    "isNew": true,
+    "isNew": false,
     "demo": "/store/summit/",
     "cover": "/store/summit/cover.jpg",
     "video": "/store/summit/preview.mp4",
