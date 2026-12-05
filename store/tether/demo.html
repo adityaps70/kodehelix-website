@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tether · date range picker · Kodehelix UI</title>
+<link rel="stylesheet" href="tether.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#c9cdd8;overflow-x:hidden;
+    font:16px/1.5 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:radial-gradient(56vmax 40vmax at 50% 6%,rgba(59,91,255,.22),transparent 62%),
+      radial-gradient(40vmax 30vmax at 92% 96%,rgba(34,195,238,.10),transparent 60%)}
+  .wrap{width:100%;max-width:452px;min-width:0;padding:clamp(16px,3vh,36px) 16px 22px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px}
+  .stay{width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
+  .stay .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;color:#8fa3ff;background:rgba(59,91,255,.14);border:1px solid rgba(143,163,255,.24)}
+  .stay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .stay h1{margin:0;font-size:17px;font-weight:700;color:#edeff5;letter-spacing:-.01em}
+  .stay p{margin:0;font-size:12.5px;color:#8f95a6}
+  #picker{max-width:none}
+  .hint{margin:0;font-size:13.5px;color:#8f95a6;text-align:center;max-width:46ch}
+  .hint b{color:#c9cdd8;font-weight:600}
+  .capture .hint{display:none}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="stay">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4.5l8.5 7"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+      <div><h1>Pinecrest Cabin, Manali</h1><p>Sleeps 4 · wood stove · river view</p></div>
+    </div>
+    <div id="picker" data-tether data-tether-manual></div>
+    <p class="hint">Pick a <b>check-in</b>, then a <b>check-out</b>, and the ribbon runs across the weeks, lighting every night it passes. Arrow keys, Page Up/Down and Enter work too.</p>
+  </main>
+  <script src="tether.js"></script>
+  <script>
+    if (/[?&]capture=1/.test(location.search)) document.documentElement.classList.add('capture');
+    // Show next month (everything bookable). Fixed date when the clock is virtual (store capture).
+    var base = new Date(); if (base.getFullYear() < 2020) base = new Date(2026, 11, 5);
+    var view = new Date(base.getFullYear(), base.getMonth() + 1, 1);
+    var off = (view.getDay() + 6) % 7; // Monday first
+    function cellDate(i) { return new Date(view.getFullYear(), view.getMonth(), 1 - off + i); }
+    var booked = [cellDate(3), cellDate(4), cellDate(33)];
+    var picker = Tether.mount(document.getElementById('picker'), {
+      month: view, min: base, disabled: booked, currency: '$', action: 'Reserve',
+      rate: function (d) { var w = d.getDay(); return w === 5 || w === 6 ? 164 : (d.getDate() % 9 === 0 ? 109 : 128); },
+      onAction: function (v) { var b = document.querySelector('.tether__go'); b.textContent = 'Reserved ✓'; setTimeout(function () { b.textContent = 'Reserve'; }, 1600); }
+    });
+
+    // Auto-play for store previews. Stops on real input.
+    var timers = [], demoOn = false;
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function stopDemo(e) { if (!e.isTrusted || !demoOn) return; demoOn = false; timers.forEach(clearTimeout); timers = []; }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, stopDemo, true); });
+    var runs = [[8, 26, [11, 15, 19, 23]], [16, 19, [17, 18]]];
+    function cycle() {
+      if (!demoOn) return;
+      picker.clear();
+      runs.forEach(function (r, k) {
+        var t0 = 250 + k * 3000;
+        later(t0, function () { picker.pick(cellDate(r[0])); });
+        r[2].forEach(function (h, j) { later(t0 + 200 + j * 150, function () { picker.preview(cellDate(h)); }); });
+        later(t0 + 300 + r[2].length * 150, function () { picker.pick(cellDate(r[1])); });
+      });
+      later(6200, cycle);
+    }
+    window.khDemo = function () { demoOn = true; timers.forEach(clearTimeout); timers = []; cycle(); };
+  </script>
+</body>
+</html>
