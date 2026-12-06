@@ -1,5 +1,23 @@
 [
   {
+    "slug": "ember",
+    "name": "Ember",
+    "tagline": "A complete dashboard for coffee roasters, roastery cafés and subscription brands. Pick a batch and the roast replays live on a hand-drawn drum roaster: green beans pour in, tumble and turn brown, first crack pops with a shockwave, and the batch drops into the cooling tray while the roast curve, readouts and KPIs run in sync.",
+    "type": "dashboard",
+    "size": "69 KB",
+    "deps": "0 deps",
+    "price": 39,
+    "was": 65,
+    "added": "2026-12-06",
+    "isNew": true,
+    "demo": "/store/ember/",
+    "cover": "/store/ember/cover.jpg",
+    "video": "/store/ember/preview.mp4",
+    "buy": "https://adityapulse2.gumroad.com/l/ember",
+    "gumroad": true,
+    "demoHeight": 760
+  },
+  {
     "slug": "tether",
     "name": "Tether",
     "tagline": "A booking date range picker with a moment people remember. Pick a check-in, then a check-out, and a glowing ribbon runs between them, wrapping from week to week and lighting each night as it passes while the nights and total count up.",
@@ -9,7 +27,7 @@
     "price": 6,
     "was": 10,
     "added": "2026-12-05",
-    "isNew": true,
+    "isNew": false,
     "demo": "/store/tether/",
     "cover": "/store/tether/cover.jpg",
     "video": "/store/tether/preview.mp4",
