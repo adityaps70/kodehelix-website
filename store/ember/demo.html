@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember · Coffee roastery dashboard · Kodehelix UI</title>
+<link rel="stylesheet" href="ember.css">
+<style>
+  html,body{margin:0;min-height:100%;background:#0B0D12}
+  .ember{min-height:100vh}
+  /* store-preview capture only: lead with the roaster on small frames */
+  @media (max-width:760px){ .em-capture .em-kpis{display:none} .em-capture .em-roastcard .em-card-h p{display:none} }
+  @media (max-height:640px) and (max-width:700px){ .em-capture .em-top{display:none} }
+</style>
+</head>
+<body>
+<div class="ember" data-ember data-ember-manual data-theme="dark">
+<aside class="em-side" aria-label="Main">
+<div class="em-brand"><span class="em-brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(35 12 12)"/><path d="M8.2 18.4c3.4-2.2 1.2-5.6 3.8-8.2s1.6-4.6 3.8-6.6"/></svg></span><div>Ember<small>Halden Street Roasters</small></div></div>
+<nav class="em-nav">
+<div class="em-nav-label">Roastery</div>
+<a href="#" aria-current="page"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Overview</span></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 13l4 3 8-10"/><path d="M15 6h5v5"/></svg><span>Roast profiles</span></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11Z"/><path d="M9 8V5.5a3 3 0 0 1 6 0V8"/></svg><span>Green coffee</span></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="15.5" r="4.5"/></svg><span>Blends</span></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Orders</span><em class="em-pill em-num" data-em="pill">0</em></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2-.1 3M11.5 3.5c-.8 1 .8 2-.1 3"/></svg><span>Wholesale cafés</span></a>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.6-4.4 4 1.3 5.9L12 16.6l-5.4 2.9 1.3-5.9-4.4-4L9.4 9Z"/></svg><span>Cupping &amp; QC</span></a>
+<div class="em-nav-label">Account</div>
+<a href="#"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg><span>Settings</span></a>
+</nav>
+<div class="em-side-card"><div class="em-sc-h"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.4 3.7-8.8 2 1.3 2.8 3 2.8 4.6 1.1-.6 1.8-1.8 2-3.2 1.8 1.6 4.5 4.1 4.5 7.4 0 3.6-2.6 6.2-6.5 6.2Z"/></svg><b>Up next</b><span class="em-num">15:20</span></div>
+<div class="em-next"><b>Cerrado espresso</b><span>12 kg · profile ESP-3</span></div>
+<div class="em-heat" aria-hidden="true"><i></i></div>
+<span class="em-sc-sub">Drum preheating · 212 °C · gas 68%</span></div>
+</aside>
+<div class="em-scrim"></div>
+<main class="em-main">
+<header class="em-top">
+<button class="em-icon-btn em-menu" type="button" data-em="menu" aria-label="Open menu" aria-expanded="false"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="em-title"><h1>Roastery overview</h1><p data-em="sub"></p></div>
+<div class="em-seg" role="group" aria-label="Coffee"><span class="em-seg-thumb"></span></div>
+<button class="em-icon-btn" type="button" data-em="theme" aria-label="Switch theme"></button>
+<button class="em-btn" type="button" data-em="play"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>Replay roast</span></button>
+<span class="em-avatar" aria-hidden="true">RK</span>
+</header>
+<section class="em-kpis">
+<article class="em-card em-kpi"><div class="em-kpi-top"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11Z"/><path d="M9 8V5.5a3 3 0 0 1 6 0V8"/></svg>Roasted this week</div><div class="em-kpi-val em-num" data-kpi="0">0</div><div class="em-kpi-foot"><span><span class="em-delta up" data-delta="0">+0%</span> <span data-kpi-sub="0"></span></span><svg class="em-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--ember-roast)"><path class="em-spark-a" data-sparka="0"/><path class="em-spark-l" data-spark="0"/></svg></div></article>
+<article class="em-card em-kpi"><div class="em-kpi-top"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Development time</div><div class="em-kpi-val em-num" data-kpi="1">0</div><div class="em-kpi-foot"><span><span class="em-delta up" data-delta="1">+0%</span> <span data-kpi-sub="1"></span></span><svg class="em-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--ember-peri)"><path class="em-spark-a" data-sparka="1"/><path class="em-spark-l" data-spark="1"/></svg></div></article>
+<article class="em-card em-kpi"><div class="em-kpi-top"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.9 6-10.5Z"/></svg>Weight loss</div><div class="em-kpi-val em-num" data-kpi="2">0</div><div class="em-kpi-foot"><span><span class="em-delta up" data-delta="2">+0%</span> <span data-kpi-sub="2"></span></span><svg class="em-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--ember-cyan)"><path class="em-spark-a" data-sparka="2"/><path class="em-spark-l" data-spark="2"/></svg></div></article>
+<article class="em-card em-kpi"><div class="em-kpi-top"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.6-4.4 4 1.3 5.9L12 16.6l-5.4 2.9 1.3-5.9-4.4-4L9.4 9Z"/></svg>Cupping score</div><div class="em-kpi-val em-num" data-kpi="3">0</div><div class="em-kpi-foot"><span><span class="em-delta up" data-delta="3">+0%</span> <span data-kpi-sub="3"></span></span><svg class="em-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--ember-ok)"><path class="em-spark-a" data-sparka="3"/><path class="em-spark-l" data-spark="3"/></svg></div></article>
+</section>
+<section class="em-row is-table">
+<article class="em-card em-roastcard"><div class="em-card-h"><div><h2 data-em="title">Roaster 1</h2><p>Live roast · every bean, flame and reading replayed from the roast log</p></div><span class="em-live" data-em="live" role="status" aria-live="polite">Live</span></div>
+<div class="em-roast-body"><div class="em-scene-col"><div class="em-scene"><canvas class="em-canvas" role="img" aria-label="Drum roaster"></canvas><div class="em-stamp" aria-hidden="true"></div><div class="em-tip" aria-hidden="true"></div></div>
+<div class="em-phase-wrap" style="margin-top:12px"><div class="em-phase" data-em="phase"><span><i style="background:var(--ember-dry)"></i></span><span><i style="background:var(--ember-maillard)"></i></span><span><i style="background:var(--ember-dev)"></i></span></div>
+<div class="em-phase-l" data-em="phasel"></div></div></div>
+<div class="em-panel">
+<div class="em-read">
+<div class="em-rd is-bt"><div><span>Bean temp</span><b class="em-num" data-rd="bt">0<small>°C</small></b></div><i class="em-swatch" data-em="swatch" title="Bean colour"></i></div>
+<div class="em-rd"><span>Rate of rise</span><b class="em-num" data-rd="ror">0<small>°/min</small></b></div>
+<div class="em-rd"><span>Roast time</span><b class="em-num" data-rd="time">0:00</b></div>
+<div class="em-rd"><span>Exhaust</span><b class="em-num" data-rd="et">0<small>°C</small></b></div>
+<div class="em-rd"><span>Gas</span><b class="em-num" data-rd="gas">0<small>%</small></b></div>
+</div>
+<div class="em-sub-h"><span>This batch</span><span data-em="batch">#</span></div>
+<dl class="em-facts" data-em="facts"></dl>
+</div></div></article>
+</section>
+<section class="em-row is-wide">
+<article class="em-card"><div class="em-card-h"><div><h2>Roast curve</h2><p>Bean temp, exhaust and rate of rise, drawn as the roast replays</p></div><div class="em-legend"><span><i class="em-k-bt"></i>Bean</span><span><i class="em-k-et"></i>Exhaust</span><span><i class="em-k-ror"></i>RoR</span></div></div><div class="em-chart em-lchart"><svg role="img" aria-label="Roast curve"></svg><div class="em-tip"></div></div></article>
+<article class="em-card"><div class="em-card-h"><div><h2>Green coffee</h2><p>Unroasted stock and days of cover</p></div></div><ul class="em-stock" data-em="stock"></ul></article>
+</section>
+<section class="em-row is-wide">
+<article class="em-card em-barscard"><div class="em-card-h"><div><h2>Roasted per day</h2><p>Kilograms out of the cooling tray, last 14 days</p></div><div class="em-legend"><span><i class="em-k-p"></i>Target 180 kg</span></div></div><div class="em-bars" data-em="bars"></div><div class="em-bars-x" data-em="barsx"></div><div class="em-chart-foot"><span>Best day <b data-em="peak">—</b></span><span>Under target <b data-em="over">—</b></span></div></article>
+<article class="em-card"><div class="em-card-h"><div><h2>Where it goes</h2><p>Roasted coffee by channel, this month</p></div></div>
+<div class="em-donut-wrap"><div class="em-donut"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="64" fill="none" class="em-donut-track" stroke-width="15"/></svg><div class="em-donut-c"><b class="em-num" data-kpi-mirror>0</b><span>kg shipped</span></div></div><ul class="em-dlegend" data-em="mix"></ul></div>
+<div class="em-sub-h"><span>Roastery alerts</span><span>today</span></div>
+<ul class="em-alerts">
+<li class="is-warn"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11Z"/><path d="M9 8V5.5a3 3 0 0 1 6 0V8"/></svg><div><b>Sumatra Lintong below 5 days</b><span>Reorder 2 bags · importer quote in</span></div></li>
+<li class="is-bad"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><div><b>Chaff collector 86% full</b><span>Empty before batch #1293</span></div></li>
+<li class="is-ok"><svg class="em-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><div><b>Morning cupping signed off</b><span>6 batches · avg 86.9 pts</span></div></li>
+</ul></article>
+</section>
+<section class="em-row is-table">
+<article class="em-card"><div class="em-card-h"><div><h2>Roast log</h2><p>Today on Roaster 1 · pick a batch to replay it</p></div></div><div class="em-table-wrap"><table class="em-table"><thead><tr><th>Batch</th><th>Coffee</th><th>Level</th><th>Charge → drop</th><th>Time · DTR</th><th>Loss</th><th>Cup</th><th>Status</th></tr></thead><tbody></tbody></table></div></article>
+</section>
+</main>
+</div>
+<script src="ember.js"></script>
+<script>
+  // Swap in your own roasts with Ember.mount(el, { data: [...] }) — see README.md
+  if (/[?&]capture=1/.test(location.search)) document.querySelector('[data-ember]').classList.add('em-capture');
+  var roastery = Ember.mount(document.querySelector('[data-ember]'), {
+    start: 0,         // which coffee to open on
+    duration: 7600,   // ms the roast replay takes
+    onReplay: function (roast) { /* roast = { index, coffee, batch, status } */ }
+  });
+
+  // Auto-play used by the store preview: replay this roast, then the next coffee.
+  window.khDemo = function () {
+    roastery.setRoast(1);
+    setTimeout(function step() { roastery.next(); setTimeout(step, 9000); }, 9000);
+  };
+</script>
+</body>
+</html>
