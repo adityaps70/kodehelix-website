@@ -1,5 +1,23 @@
 [
   {
+    "slug": "facet",
+    "name": "Facet",
+    "tagline": "A tag input with a moment people remember. Press Enter or tap a suggestion and the letters lift off, arc across and crystallise into a faceted gem that flashes and throws sparks. Remove a tag and it cracks and shatters into falling shards.",
+    "type": "component",
+    "size": "35 KB",
+    "deps": "0 deps",
+    "price": 5,
+    "was": 8,
+    "added": "2026-12-07",
+    "isNew": true,
+    "demo": "/store/facet/",
+    "cover": "/store/facet/cover.jpg",
+    "video": "/store/facet/preview.mp4",
+    "buy": "https://adityapulse2.gumroad.com/l/facet",
+    "gumroad": true,
+    "demoHeight": 600
+  },
+  {
     "slug": "ember",
     "name": "Ember",
     "tagline": "A complete dashboard for coffee roasters, roastery cafés and subscription brands. Pick a batch and the roast replays live on a hand-drawn drum roaster: green beans pour in, tumble and turn brown, first crack pops with a shockwave, and the batch drops into the cooling tray while the roast curve, readouts and KPIs run in sync.",
@@ -9,7 +27,7 @@
     "price": 39,
     "was": 65,
     "added": "2026-12-06",
-    "isNew": true,
+    "isNew": false,
     "demo": "/store/ember/",
     "cover": "/store/ember/cover.jpg",
     "video": "/store/ember/preview.mp4",
