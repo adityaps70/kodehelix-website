@@ -1,5 +1,23 @@
 [
   {
+    "slug": "comb",
+    "name": "Comb",
+    "tagline": "A complete dashboard for beekeepers, honey farms and apiary co-ops. Switch yard and the day replays live: bees stream out of the hive to the flowers and fly home glowing with nectar, every trip fills a cell of a hand-drawn honeycomb frame, then a capping wave seals the honey while the hive-weight chart, readouts and KPIs run in sync.",
+    "type": "dashboard",
+    "size": "72 KB",
+    "deps": "0 deps",
+    "price": 39,
+    "was": 65,
+    "added": "2026-12-08",
+    "isNew": true,
+    "demo": "/store/comb/",
+    "cover": "/store/comb/cover.jpg",
+    "video": "/store/comb/preview.mp4",
+    "buy": "https://adityapulse2.gumroad.com/l/comb",
+    "gumroad": true,
+    "demoHeight": 760
+  },
+  {
     "slug": "facet",
     "name": "Facet",
     "tagline": "A tag input with a moment people remember. Press Enter or tap a suggestion and the letters lift off, arc across and crystallise into a faceted gem that flashes and throws sparks. Remove a tag and it cracks and shatters into falling shards.",
@@ -9,7 +27,7 @@
     "price": 5,
     "was": 8,
     "added": "2026-12-07",
-    "isNew": true,
+    "isNew": false,
     "demo": "/store/facet/",
     "cover": "/store/facet/cover.jpg",
     "video": "/store/facet/preview.mp4",
