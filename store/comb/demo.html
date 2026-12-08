@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comb · Apiary &amp; honey farm dashboard · Kodehelix UI</title>
+<link rel="stylesheet" href="comb.css">
+<style>
+  html,body{margin:0;min-height:100%;background:#0B0D12}
+  .comb{min-height:100vh}
+  /* store-preview capture only: lead with the apiary on small frames */
+  @media (max-width:760px){ .cb-capture .cb-kpis{display:none} .cb-capture .cb-yardcard .cb-card-h p{display:none} }
+  @media (max-height:640px) and (max-width:700px){ .cb-capture .cb-top{display:none} }
+</style>
+</head>
+<body>
+<div class="comb" data-comb data-comb-manual data-theme="dark">
+<aside class="cb-side" aria-label="Main">
+<div class="cb-brand"><span class="cb-brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6Z"/><path d="M12 8.4 15.1 10.2v3.6L12 15.6 8.9 13.8v-3.6Z"/></svg></span><div>Comb<small>Gulmohar Bee Farm</small></div></div>
+<nav class="cb-nav">
+<div class="cb-nav-label">Apiary</div>
+<a href="#" aria-current="page"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Overview</span></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Yards</span></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4Z"/><path d="M3 9 5 4h14l2 5M9 16h6"/></svg><span>Hives</span></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8Z"/><path d="M6 5.5H5v15h14v-15h-1M9 12l2 2 4-4.5"/></svg><span>Inspections</span><em class="cb-pill cb-num" data-cb="pill">0</em></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 4H8Z"/><path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/><path d="M10 13h4"/></svg><span>Harvest &amp; jars</span></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Orders</span></a>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Treatments</span></a>
+<div class="cb-nav-label">Account</div>
+<a href="#"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg><span>Settings</span></a>
+</nav>
+<div class="cb-side-card"><div class="cb-sc-h"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 4H8Z"/><path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/></svg><b>Next harvest</b><span class="cb-num">Sat</span></div>
+<div class="cb-next"><b>Eucalyptus yard · 9 supers</b><span>12 Dec · extractor booked 08:00</span></div>
+<div class="cb-heat" aria-hidden="true"><i></i></div>
+<span class="cb-sc-sub">Frames 82% capped · ~260 kg expected</span></div>
+</aside>
+<div class="cb-scrim"></div>
+<main class="cb-main">
+<header class="cb-top">
+<button class="cb-icon-btn cb-menu" type="button" data-cb="menu" aria-label="Open menu" aria-expanded="false"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="cb-title"><h1>Apiary overview</h1><p data-cb="sub"></p></div>
+<div class="cb-seg" role="group" aria-label="Yard"><span class="cb-seg-thumb"></span></div>
+<button class="cb-icon-btn" type="button" data-cb="theme" aria-label="Switch theme"></button>
+<button class="cb-btn" type="button" data-cb="play"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>Replay day</span></button>
+<span class="cb-avatar" aria-hidden="true">GS</span>
+</header>
+<section class="cb-kpis">
+<article class="cb-card cb-kpi"><div class="cb-kpi-top"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 4H8Z"/><path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/></svg>Honey this season</div><div class="cb-kpi-val cb-num" data-kpi="0">0</div><div class="cb-kpi-foot"><span><span class="cb-delta up" data-delta="0">+0%</span> vs 2025</span><svg class="cb-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--comb-honey)"><path class="cb-spark-a" data-sparka="0"/><path class="cb-spark-l" data-spark="0"/></svg></div></article>
+<article class="cb-card cb-kpi"><div class="cb-kpi-top"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6Z"/></svg>Healthy colonies</div><div class="cb-kpi-val cb-num" data-kpi="1">0</div><div class="cb-kpi-foot"><span><span class="cb-delta up" data-delta="1">—</span> this yard</span><svg class="cb-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--comb-ok)"><path class="cb-spark-a" data-sparka="1"/><path class="cb-spark-l" data-spark="1"/></svg></div></article>
+<article class="cb-card cb-kpi"><div class="cb-kpi-top"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 13l4 3 8-10"/><path d="M15 6h5v5"/></svg>Daily gain per hive</div><div class="cb-kpi-val cb-num" data-kpi="2">0</div><div class="cb-kpi-foot"><span><span class="cb-delta up" data-delta="2">+0%</span> 7-day</span><svg class="cb-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--comb-cyan)"><path class="cb-spark-a" data-sparka="2"/><path class="cb-spark-l" data-spark="2"/></svg></div></article>
+<article class="cb-card cb-kpi"><div class="cb-kpi-top"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2M7 7 5.6 5.6M18.4 18.4 17 17M7 17l-1.4 1.4M18.4 5.6 17 7"/></svg>Varroa per 100 bees</div><div class="cb-kpi-val cb-num" data-kpi="3">0</div><div class="cb-kpi-foot"><span><span class="cb-delta up" data-delta="3">+0%</span> limit 3</span><svg class="cb-spark" viewBox="0 0 92 30" aria-hidden="true" style="color:var(--comb-peri)"><path class="cb-spark-a" data-sparka="3"/><path class="cb-spark-l" data-spark="3"/></svg></div></article>
+</section>
+<section class="cb-row is-table">
+<article class="cb-card cb-yardcard"><div class="cb-card-h"><div><h2 data-cb="title">Mustard yard</h2><p>Today's foraging replayed · every trip lands in a cell of frame 5</p></div><span class="cb-live" data-cb="live" role="status" aria-live="polite">Live</span></div>
+<div class="cb-scene-body"><div class="cb-scene-col"><div class="cb-scene"><canvas class="cb-canvas" role="img" aria-label="Apiary scene"></canvas><div class="cb-stamp" aria-hidden="true"></div><div class="cb-tip" aria-hidden="true"></div></div>
+<div class="cb-phase-wrap" style="margin-top:12px"><div class="cb-phase" data-cb="phase"><span style="flex:5.8 1 0"><i style="background:var(--comb-honey)"></i></span><span style="flex:1.1 1 0"><i style="background:var(--comb-wax)"></i></span><span style="flex:1.1 1 0"><i style="background:var(--comb-ok)"></i></span></div>
+<div class="cb-phase-l" data-cb="phasel"></div></div></div>
+<div class="cb-panel">
+<div class="cb-read">
+<div class="cb-rd is-big"><div><span>Nectar in today</span><b class="cb-num" data-rd="nectar">0<small>kg</small></b></div><i class="cb-swatch" data-cb="swatch" title="Honey colour"></i></div>
+<div class="cb-rd"><span>Cells capped</span><b class="cb-num" data-rd="capped">0</b></div>
+<div class="cb-rd"><span>Foragers out</span><b class="cb-num" data-rd="fly">0</b></div>
+<div class="cb-rd"><span>Frame weight</span><b class="cb-num" data-rd="fw">0<small>kg</small></b></div>
+<div class="cb-rd"><span>Brood nest</span><b class="cb-num" data-rd="temp">0<small>°C</small></b></div>
+</div>
+<div class="cb-sub-h"><span>This hive</span><span data-cb="hive">#</span></div>
+<dl class="cb-facts" data-cb="facts"></dl>
+</div></div></article>
+</section>
+<section class="cb-row is-wide">
+<article class="cb-card"><div class="cb-card-h"><div><h2>Hive weight</h2><p>Average across the yard, 30 days · draws in as the day replays</p></div><div class="cb-legend"><span><i class="cb-k-w"></i>This season</span><span><i class="cb-k-ly"></i>Last season</span><span><i class="cb-k-flow"></i>Nectar flow</span></div></div><div class="cb-chart cb-wchart"><svg role="img" aria-label="Hive weight over 30 days"></svg><div class="cb-tip"></div></div><div class="cb-chart-foot"><span>Today <b data-cb="wnow">—</b></span><span>Flow days <b data-cb="wflow">—</b></span></div></article>
+<article class="cb-card"><div class="cb-card-h"><div><h2>Yards</h2><p>Honey supers capped and ready</p></div></div><ul class="cb-yards" data-cb="yards"></ul>
+<div class="cb-sub-h" style="margin-top:18px"><span>Inspection plan</span><span>this week</span></div>
+<ul class="cb-plan-list">
+<li><span class="cb-date"><b>9</b>Wed</span><div><b>Split A-2 before it swarms</b><span>Ajwain yard · take 4 frames + queen cell</span></div></li>
+<li><span class="cb-date"><b>10</b>Thu</span><div><b>Requeen M-3</b><span>Mustard yard · mated queen arrives Wed</span></div></li>
+<li><span class="cb-date"><b>12</b>Sat</span><div><b>Harvest Eucalyptus yard</b><span>9 supers · extractor booked 08:00</span></div></li>
+</ul></article>
+</section>
+<section class="cb-row is-wide">
+<article class="cb-card cb-barscard"><div class="cb-card-h"><div><h2>Entrance traffic</h2><p>Bees per minute at the hive counter, today</p></div><div class="cb-legend"><span><i class="cb-k-rain"></i>Fog</span></div></div><div class="cb-bars" data-cb="bars"></div><div class="cb-bars-x" data-cb="barsx"></div><div class="cb-chart-foot"><span>Peak <b data-cb="peak">—</b></span><span>Weather <b data-cb="fog">—</b></span></div></article>
+<article class="cb-card"><div class="cb-card-h"><div><h2>Season harvest</h2><p>Extracted honey by variety</p></div></div>
+<div class="cb-donut-wrap"><div class="cb-donut"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="64" fill="none" class="cb-donut-track" stroke-width="15"/></svg><div class="cb-donut-c"><b class="cb-num" data-kpi-mirror>0</b><span>kg jarred</span></div></div><ul class="cb-dlegend" data-cb="mix"></ul></div>
+<div class="cb-sub-h"><span>Apiary alerts</span><span>today</span></div>
+<ul class="cb-alerts">
+<li class="is-bad"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2"/></svg><div><b>A-3 varroa at 3.4 / 100</b><span>Oxalic treatment due · pull supers first</span></div></li>
+<li class="is-warn"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6Z"/><path d="M12 8v5M12 16h.01"/></svg><div><b>Swarm cells in A-2</b><span>4 queen cups on frame 6 · split by Thu</span></div></li>
+<li class="is-ok"><svg class="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><div><b>E-1 and E-2 ready to harvest</b><span>Supers 86% capped · moisture 17.6%</span></div></li>
+</ul></article>
+</section>
+<section class="cb-row is-table">
+<article class="cb-card"><div class="cb-card-h"><div><h2>Hives</h2><p>All 12 tracked colonies · pick a hive to replay its day</p></div></div><div class="cb-table-wrap"><table class="cb-table"><thead><tr><th>Hive</th><th>Queen</th><th>Colony</th><th>Varroa</th><th>Weight</th><th>Supers</th><th>Inspected</th><th>Status</th></tr></thead><tbody></tbody></table></div></article>
+</section>
+</main>
+</div>
+<script src="comb.js"></script>
+<script>
+  // Swap in your own yards and hives with Comb.mount(el, { data: [...] }) — see README.md
+  if (/[?&]capture=1/.test(location.search)) document.querySelector('[data-comb]').classList.add('cb-capture');
+  var apiary = Comb.mount(document.querySelector('[data-comb]'), {
+    start: 0,         // which yard to open on
+    duration: 8200,   // ms the day replay takes
+    onReplay: function (day) { /* day = { index, yard, hive, status } */ }
+  });
+
+  // Auto-play used by the store preview: replay this yard, then the next one.
+  window.khDemo = function () {
+    apiary.setYard(2);
+    setTimeout(function step() { apiary.next(); setTimeout(step, 9500); }, 9500);
+  };
+</script>
+</body>
+</html>
