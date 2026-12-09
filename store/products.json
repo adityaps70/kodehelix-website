@@ -1,5 +1,23 @@
 [
   {
+    "slug": "tint",
+    "name": "Tint",
+    "tagline": "An accent colour picker that pours. Tap a swatch and a drop of paint falls into a live preview card, splashes, and the ink spreads through it, recolouring every button, chart and badge the moment it reaches them.",
+    "type": "component",
+    "size": "35 KB",
+    "deps": "0 deps",
+    "price": 5,
+    "was": 8,
+    "added": "2026-12-09",
+    "isNew": true,
+    "demo": "/store/tint/",
+    "cover": "/store/tint/cover.jpg",
+    "video": "/store/tint/preview.mp4",
+    "buy": "https://adityapulse2.gumroad.com/l/tint",
+    "gumroad": true,
+    "demoHeight": 600
+  },
+  {
     "slug": "comb",
     "name": "Comb",
     "tagline": "A complete dashboard for beekeepers, honey farms and apiary co-ops. Switch yard and the day replays live: bees stream out of the hive to the flowers and fly home glowing with nectar, every trip fills a cell of a hand-drawn honeycomb frame, then a capping wave seals the honey while the hive-weight chart, readouts and KPIs run in sync.",
@@ -9,7 +27,7 @@
     "price": 39,
     "was": 65,
     "added": "2026-12-08",
-    "isNew": true,
+    "isNew": false,
     "demo": "/store/comb/",
     "cover": "/store/comb/cover.jpg",
     "video": "/store/comb/preview.mp4",
