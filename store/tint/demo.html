@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tint · accent colour picker · Kodehelix UI</title>
+<link rel="stylesheet" href="tint.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  :root{--tint-accent-rgb:59,91,255}
+  body{min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#c9cdd8;overflow-x:hidden;
+    font:16px/1.5 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:radial-gradient(56vmax 40vmax at 50% 2%,rgba(var(--tint-accent-rgb),.24),transparent 62%),
+      radial-gradient(40vmax 30vmax at 92% 96%,rgba(34,195,238,.08),transparent 60%);
+    transition:background-image .6s}
+  .wrap{width:100%;max-width:470px;min-width:0;padding:clamp(16px,3vh,36px) 16px 22px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+  .hint{margin:0;font-size:13.5px;color:#8f95a6;text-align:center;max-width:46ch}
+  .hint b{color:#c9cdd8;font-weight:600}
+  .capture .hint{display:none}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div id="picker" data-tint-picker data-tint-manual></div>
+    <p class="hint">Tap a colour. A drop falls into the preview and the ink spreads through it, recolouring everything it reaches. Arrow keys work too, or pour your own <b>#hex</b>.</p>
+  </main>
+  <script src="tint.js"></script>
+  <script>
+    if (/[?&]capture=1/.test(location.search)) document.documentElement.classList.add('capture');
+    var picker = Tint.mount(document.getElementById('picker'), {
+      value: '#3B5BFF',
+      target: document.documentElement,     // sets --tint-accent on <html>
+      onChange: function (hex, name) { /* save the theme here */ }
+    });
+
+    // Auto-play for store previews. Stops on real input.
+    var timers = [], demoOn = false, seq = ['#19C37D', '#FF4D9D', '#22C3EE', '#FFB020', '#8B5CF6', '#3B5BFF'], k = 0;
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function stopDemo(e) { if (!e.isTrusted || !demoOn) return; demoOn = false; timers.forEach(clearTimeout); timers = []; }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, stopDemo, true); });
+    function cycle() {
+      if (!demoOn) return;
+      picker.set(seq[k++ % seq.length]);
+      later(3400, cycle);
+    }
+    window.khDemo = function () {
+      demoOn = true; timers.forEach(clearTimeout); timers = []; k = 0;
+      picker.set('#3B5BFF', { animate: false });
+      later(350, cycle);
+    };
+  </script>
+</body>
+</html>
